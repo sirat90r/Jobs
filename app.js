@@ -13,25 +13,31 @@ const CATS={warehouse:"Warehouse Jobs",remote:"Remote Jobs",noexp:"No Experience
 (async()=>{
 const P=document.body.dataset.page,q=new URLSearchParams(location.search),A=document.getElementById("app");
 let J=[];try{J=await(await fetch("jobs.json")).json()}catch(e){}
+J.forEach(j=>{if(j.ago!=null){const d=new Date();d.setDate(d.getDate()-j.ago);j.posted=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}});
+let pool=J,base=null;
 const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const days=d=>Math.max(0,Math.round((new Date().setHours(0,0,0,0)-new Date(d+"T00:00"))/864e5));
 const fmt=d=>new Date(d+"T00:00").toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
 const ago=d=>{const n=days(d);return n==0?"Posted today":n==1?"Posted 1 day ago":"Posted "+n+" days ago"};
 const ad=(s,t)=>SLOTS[s]?`<div class="ad ${t}" data-slot="${s}"><small>Advertisement</small><div class="adin">${ADCODE[s]?"":"Slot "+s+": paste ad code"}</div></div>`:"";
-const card=j=>`<a class="card" href="job.html?id=${j.id}"><b>${E(j.title)}${days(j.posted)<=3?'<span class="badge">New</span>':""}</b>
-<div class="meta">🏢 ${E(j.company)} · 📍 ${E(j.city)}, ${E(j.state)}</div><div class="meta">💵 ${E(j.pay)} · 🕒 ${ago(j.posted)} <span class="tag">Sample</span></div></a>`;
+const I={pin:'<path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',pay:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1-1.7 2.5-1.7s2.5.7 2.5 1.7-1 1.5-2.5 1.9-2.5.9-2.5 1.9 1 1.7 2.5 1.7 2.5-.7 2.5-1.7"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',job:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18"/>'};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+const card=j=>`<a class="card" href="job.html?id=${j.id}"><b>${E(j.title)}${days(j.posted)<=3?'<span class="badge">New</span>':""}</b><div class="meta">${ic("job")}${E(j.company)} <span class="tag">Sample</span></div><div class="meta">${ic("pin")}${E(j.city)}, ${E(j.state)}</div><div class="pay">${ic("pay")}${E(j.pay)}</div><div class="meta">${ic("clock")}${ago(j.posted)}</div></a>`;
+const bar=()=>`<div class="bar"><input id="q" type="search" placeholder="Job title, company or city" aria-label="Search jobs"><div class="row"><select id="fs" aria-label="State"><option value="">All states</option>${[...new Set(pool.map(j=>j.state))].sort().map(s=>`<option>${s}</option>`).join("")}</select><select id="fp" aria-label="Minimum pay"><option value="0">Any pay</option><option value="16">$16/hour+</option><option value="18">$18/hour+</option><option value="20">$20/hour+</option></select></div></div>`;
 const list=(a,ads)=>a.map((j,i)=>card(j)+(ads[i+1]||"")).join("");
 const crumb=(...x)=>`<div class="crumbs"><a href="index.html">Home</a>${x.map(y=>" › "+y).join("")}</div>`;
 const trust='<p class="trust"><span>✔ Updated daily</span><span>✔ Free to use</span><span>✔ Official employer links only</span></p>';
 const job=J.find(j=>j.id==q.get("id"));
 let body="",title=SITE.name,sticky="";
-if(P=="home"){const s=J.slice(0,7);title="Fresh US Jobs, Updated Daily";
- body=`<h1>Now Hiring Near You</h1><p><b>Fresh US jobs, updated daily.</b></p>${trust}${ad("H1","banner")}
- ${list(s,{2:ad("H2","native"),4:ad("H3","rect")})}${ad("H4","native")}
- <h2>Browse by Type</h2>${Object.keys(CATS).map(k=>`<a class="btn alt" href="category.html?c=${k}">${CATS[k]}</a>`).join("")}
+if(P=="home"){title="Fresh US Jobs, Updated Daily";const s=J.slice(0,7);
+ base=()=>list(s,{2:ad("H2","native"),4:ad("H3","rect")})+ad("H4","native");
+ body=`<section class="hero"><h1>Now Hiring Near You</h1><p>Fresh US jobs, updated daily. Free to use.</p>${bar()}<div class="chips"><span>${J.length} jobs</span><span>Updated daily</span><span>Official employer links only</span></div></section>
+ ${ad("H1","banner")}<h2>Latest Jobs</h2><p class="small" id="cnt"></p><div id="res">${base()}</div>
+ <h2>Browse by Type</h2><div class="tiles">${Object.keys(CATS).map(k=>`<a class="tile" href="category.html?c=${k}">${ic("job")}<span>${CATS[k]}</span></a>`).join("")}</div>
  ${ad("H5","rect")}<div class="box"><h2 style="margin-top:0">Get new jobs by email</h2><p>Free. Unsubscribe any time.</p><a class="btn" href="subscribe.html">Get job alerts</a></div>`;sticky="H6"}
-else if(P=="category"){const c=CATS[q.get("c")]?q.get("c"):"warehouse";title=CATS[c];
- body=`${crumb(CATS[c])}<h1>${CATS[c]}</h1>${ad("C1","banner")}${list(J.filter(j=>j.category==c),{3:ad("C2","native"),6:ad("C3","rect")})}${ad("C4","native")}`;sticky="C5"}
+else if(P=="category"){const c=CATS[q.get("c")]?q.get("c"):"warehouse";title=CATS[c];pool=J.filter(j=>j.category==c);
+ base=()=>list(pool,{3:ad("C2","native"),6:ad("C3","rect")})+ad("C4","native");
+ body=`${crumb(CATS[c])}<h1>${CATS[c]}</h1>${bar()}${ad("C1","banner")}<p class="small" id="cnt"></p><div id="res">${base()}</div>`;sticky="C5"}
 else if(P=="job"){ if(!job)body="<h1>Job not found</h1><a class='btn' href='index.html'>Back to jobs</a>"; else{
  title=job.title+" at "+job.company;const k=J.findIndex(j=>j.id==job.id);
  let sim=J.filter(j=>j.category==job.category&&j.id!=job.id);sim=sim.concat(J.filter(j=>j.category!=job.category&&j.id!=job.id)).slice(0,3);
@@ -69,6 +75,10 @@ document.title=title+" | "+SITE.name;
 const f=document.getElementById("f");if(f&&job)f.addEventListener("submit",()=>window.open(job.apply,"_blank","noopener"));
 const sm=document.getElementById("smart");if(sm&&!SITE.smartLink)sm.addEventListener("click",e=>e.preventDefault());
 const st=document.getElementById("st");if(st)addEventListener("scroll",()=>st.classList.toggle("on",scrollY>innerHeight),{passive:true});
-document.querySelectorAll(".ad[data-slot]").forEach(el=>{const c=ADCODE[el.dataset.slot];if(c){const t=el.querySelector(".adin");t.innerHTML="";t.appendChild(document.createRange().createContextualFragment(c))}});
+const inj=r=>r.querySelectorAll(".ad[data-slot]").forEach(el=>{const c=ADCODE[el.dataset.slot];if(c){const t=el.querySelector(".adin");t.innerHTML="";t.appendChild(document.createRange().createContextualFragment(c))}});inj(document);
+const qi=document.getElementById("q");if(qi){const rs=document.getElementById("res"),cn=document.getElementById("cnt"),fs=document.getElementById("fs"),fp=document.getElementById("fp");
+ const go=()=>{const t=qi.value.trim().toLowerCase(),s=fs.value,p=+fp.value,on=t||s||p;const m=pool.filter(j=>(!t||(j.title+" "+j.company+" "+j.city+" "+j.state).toLowerCase().includes(t))&&(!s||j.state==s)&&(j.payMin||0)>=p);
+  rs.innerHTML=on?(m.length?list(m,{}):'<div class="box">No jobs match. Try a different search.</div>'):base();cn.textContent=on?m.length+" jobs found":"";inj(rs)};
+ qi.addEventListener("input",go);fs.addEventListener("change",go);fp.addEventListener("change",go)}
 if(SITE.analytics)document.body.appendChild(document.createRange().createContextualFragment(SITE.analytics));
 })();
