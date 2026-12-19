@@ -1,0 +1,192 @@
+[
+ {
+  "id": 1,
+  "title": "Warehouse Associate",
+  "company": "Sample Company 1",
+  "city": "Dallas",
+  "state": "TX",
+  "pay": "$18\u2013$20/hour",
+  "category": "warehouse",
+  "posted": "2026-12-18",
+  "summary": "SAMPLE LISTING. This is example text to show the layout. The warehouse associate role is a placeholder until you add a real job and its official employer link.",
+  "requirements": [
+   "Sample: Must be 18 or older",
+   "Sample: Able to work the shifts listed",
+   "Sample: Background check may be required",
+   "Sample: Show up on time and work well with a team",
+   "Sample: Follow safety and company rules"
+  ],
+  "apply": "https://example.com/careers"
+ },
+ {
+  "id": 2,
+  "title": "Forklift Operator",
+  "company": "Sample Company 2",
+  "city": "Columbus",
+  "state": "OH",
+  "pay": "$21\u2013$24/hour",
+  "category": "warehouse",
+  "posted": "2026-12-17",
+  "summary": "SAMPLE LISTING. This is example text to show the layout. The forklift operator role is a placeholder until you add a real job and its official employer link.",
+  "requirements": [
+   "Sample: Must be 18 or older",
+   "Sample: Able to work the shifts listed",
+   "Sample: Background check may be required",
+   "Sample: Show up on time and work well with a team",
+   "Sample: Follow safety and company rules"
+  ],
+  "apply": "https://example.com/careers"
+ },
+ {
+  "id": 3,
+  "title": "Package Handler (Part-Time)",
+  "company": "Sample Company 3",
+  "city": "Phoenix",
+  "state": "AZ",
+  "pay": "$17\u2013$19/hour",
+  "category": "warehouse",
+  "posted": "2026-12-12",
+  "summary": "SAMPLE LISTING. This is example text to show the layout. The package handler (part-time) role is a placeholder until you add a real job and its official employer link.",
+  "requirements": [
+   "Sample: Must be 18 or older",
+   "Sample: Able to work the shifts listed",
+   "Sample: Background check may be required",
+   "Sample: Show up on time and work well with a team",
+   "Sample: Follow safety and company rules"
+  ],
+  "apply": "https://example.com/careers"
+ },
+ {
+  "id": 4,
+  "title": "Order Picker",
+  "company": "Sample Company 4",
+  "city": "Atlanta",
+  "state": "GA",
+  "pay": "$18\u2013$21/hour",
+  "category": "warehouse",
+  "posted": "2026-12-08",
+  "summary": "SAMPLE LISTING. This is example text to show the layout. The order picker role is a placeholder until you add a real job and its official employer link.",
+  "requirements": [
+   "Sample: Must be 18 or older",
+   "Sample: Able to work the shifts listed",
+   "Sample: Background check may be required",
+   "Sample: Show up on time and work well with a team",
+   "Sample: Follow safety and company rules"
+  ],
+  "apply": "https://example.com/careers"
+ },
+ {
+  "id": 5,
+  "title": "Customer Support Representative",
+  "company": "Sample Company 5",
+  "city": "Remote",
+  "state": "US",
+  "pay": "$16\u2013$20/hour",
+  "category": "remote",
+  "posted": "2026-12-19",
+  "summary": "SAMPLE LISTING. This is example text to show the layout. The customer support representative role is a placeholder until you add a real job and its official employer link.",
+  "requirements": [
+   "Sample: Must be 18 or older",
+   "Sample: Able to work the shifts listed",
+   "Sample: Background check may be required",
+   "Sample: Show up on time and work well with a team",
+   "Sample: Follow safety and company rules"
+  ],
+  "apply": "https://example.com/careers"
+ },
+ {
+  "id": 6,
+  "title": "Data Entry Clerk",
+  "company": "Sample Company 6",
+  "city": "Remote",
+  "state": "US",
+  "pay": "$15\u2013$18/hour",
+  "category": "remote",
+  "posted": "2026-12-16",
+  "summary": "SAMPLE LISTING. This is example text to show the layout. The data entry clerk role is a placeholder until you add a real job and its official employer link.",
+  "requirements": [
+   "Sample: Must be 18 or older",
+   "Sample: Able to work the shifts listed",
+   "Sample: Background check may be required",
+   "Sample: Show up on time and work well with a team",
+   "Sample: Follow safety and company rules"
+  ],
+  "apply": "https://example.com/careers"
+ },
+ {
+  "id": 7,
+  "title": "Chat Support Agent",
+  "company": "Sample Company 7",
+  "city": "Remote",
+  "state": "US",
+  "pay": "$17\u2013$19/hour",
+  "category": "remote",
+  "posted": "2026-12-10",
+  "summary": "SAMPLE LISTING. This is example text to show the layout. The chat support agent role is a placeholder until you add a real job and its official employer link.",
+  "requirements": [
+   "Sample: Must be 18 or older",
+   "Sample: Able to work the shifts listed",
+   "Sample: Background check may be required",
+   "Sample: Show up on time and work well with a team",
+   "Sample: Follow safety and company rules"
+  ],
+  "apply": "https://example.com/careers"
+ },
+ {
+  "id": 8,
+  "title": "Store Associate",
+  "company": "Sample Company 8",
+  "city": "Tampa",
+  "state": "FL",
+  "pay": "$15\u2013$17/hour",
+  "category": "noexp",
+  "posted": "2026-12-18",
+  "summary": "SAMPLE LISTING. This is example text to show the layout. The store associate role is a placeholder until you add a real job and its official employer link.",
+  "requirements": [
+   "Sample: Must be 18 or older",
+   "Sample: Able to work the shifts listed",
+   "Sample: Background check may be required",
+   "Sample: Show up on time and work well with a team",
+   "Sample: Follow safety and company rules"
+  ],
+  "apply": "https://example.com/careers"
+ },
+ {
+  "id": 9,
+  "title": "Delivery Driver",
+  "company": "Sample Company 9",
+  "city": "Charlotte",
+  "state": "NC",
+  "pay": "$18\u2013$22/hour",
+  "category": "noexp",
+  "posted": "2026-12-14",
+  "summary": "SAMPLE LISTING. This is example text to show the layout. The delivery driver role is a placeholder until you add a real job and its official employer link.",
+  "requirements": [
+   "Sample: Must be 18 or older",
+   "Sample: Able to work the shifts listed",
+   "Sample: Background check may be required",
+   "Sample: Show up on time and work well with a team",
+   "Sample: Follow safety and company rules"
+  ],
+  "apply": "https://example.com/careers"
+ },
+ {
+  "id": 10,
+  "title": "Cashier (Entry Level)",
+  "company": "Sample Company 10",
+  "city": "Denver",
+  "state": "CO",
+  "pay": "$16\u2013$18/hour",
+  "category": "noexp",
+  "posted": "2026-12-09",
+  "summary": "SAMPLE LISTING. This is example text to show the layout. The cashier (entry level) role is a placeholder until you add a real job and its official employer link.",
+  "requirements": [
+   "Sample: Must be 18 or older",
+   "Sample: Able to work the shifts listed",
+   "Sample: Background check may be required",
+   "Sample: Show up on time and work well with a team",
+   "Sample: Follow safety and company rules"
+  ],
+  "apply": "https://example.com/careers"
+ }
+]

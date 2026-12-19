@@ -1,0 +1,27 @@
+*{box-sizing:border-box}body{margin:0;font:17px/1.6 Arial,Helvetica,system-ui,sans-serif;background:#F7F8FA;color:#1F2937}
+a{color:#1D4ED8}.w{max-width:760px;margin:0 auto;padding:0 16px}
+header{background:#fff;border-bottom:1px solid #E5E7EB}header .w{padding:12px 16px}
+.logo{font-weight:700;font-size:22px;color:#1D4ED8;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:6px}nav a{font-weight:600;text-decoration:none;padding:6px 0}
+h1{font-size:28px;line-height:1.25;margin:20px 0 8px}h2{font-size:22px;margin:24px 0 8px}
+.trust{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;color:#4B5563;margin:0 0 12px}
+.card{display:block;background:#fff;border:1px solid #E5E7EB;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:16px;margin:12px 0;color:inherit;text-decoration:none}
+.card:focus,.btn:focus,a:focus,input:focus,select:focus{outline:3px solid #1D4ED8;outline-offset:2px}
+.card b{font-size:19px;display:block}.meta{color:#4B5563;font-size:15px}
+.badge{background:#16A34A;color:#fff;font-size:13px;font-weight:700;border-radius:4px;padding:2px 8px;margin-left:6px}
+.tag{background:#E5E7EB;font-size:13px;border-radius:4px;padding:2px 8px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;width:100%;border-radius:8px;border:0;font:700 17px Arial,sans-serif;background:#1D4ED8;color:#fff;text-decoration:none;margin:10px 0;cursor:pointer}
+.btn.apply{background:#16A34A}.btn.alt{background:#fff;color:#1D4ED8;border:2px solid #1D4ED8}
+.ad{background:#fff;border:1px dashed #9CA3AF;border-radius:4px;margin:16px 0;padding:4px;text-align:center;overflow:hidden}
+.ad small{display:block;font-size:11px;color:#6B7280;text-transform:uppercase}
+.ad .adin{display:flex;align-items:center;justify-content:center;color:#9CA3AF;font-size:13px}
+.ad.banner .adin{min-height:100px}.ad.rect .adin{min-height:250px}.ad.native .adin{min-height:120px}
+.sticky{display:none;position:fixed;left:0;right:0;bottom:0;z-index:50;margin:0;border-radius:0}
+.sticky .adin{min-height:50px}.sticky button{position:absolute;right:4px;top:2px;border:0;background:#E5E7EB;border-radius:4px;min-width:32px;min-height:32px}
+.crumbs{font-size:15px;margin:12px 0}.box{background:#fff;border:1px solid #E5E7EB;border-radius:8px;padding:16px}
+.actions{margin:80px 0}.pn{display:flex;justify-content:space-between;gap:12px;margin:16px 0}
+li{margin:6px 0}input,select{width:100%;min-height:48px;font-size:17px;padding:8px;border:1px solid #9CA3AF;border-radius:8px;margin:6px 0}
+.small{font-size:14px;color:#4B5563}.note{background:#FEF3C7;border-radius:8px;padding:12px;font-size:15px}
+footer{background:#fff;border-top:1px solid #E5E7EB;margin-top:32px;padding:16px 0;font-size:15px}footer a{margin-right:12px}
+@media(min-width:768px){.ad.banner .adin{min-height:90px}}
+@media(max-width:767px){.sticky.on{display:block}body{padding-bottom:60px}}
