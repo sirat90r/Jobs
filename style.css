@@ -119,3 +119,24 @@ form.rep textarea{min-height:110px}
 .info small{display:block;font-size:12px;color:var(--ink2);text-transform:uppercase}
 .info b{font-size:17px;font-weight:800}
 .info .urgent b{color:#B91C1C}
+
+.pg.next{background:var(--or);border-color:var(--or);color:#fff;padding:0 20px;animation:pulse 2s infinite}
+.pg.next .arr{display:inline-block;margin-left:6px;font-size:22px;line-height:1;animation:nudge 1s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(194,65,12,.45)}70%{box-shadow:0 0 0 10px rgba(194,65,12,0)}100%{box-shadow:0 0 0 0 rgba(194,65,12,0)}}
+.pgx{flex-basis:100%;text-align:center}
+.catlink{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;text-decoration:none;color:var(--ink)}
+.catlink b{display:block;font-size:18px;font-weight:800}
+.catlink span{display:block;color:var(--ink2);font-size:15px;margin:2px 0 6px}
+.catlink em{font-style:normal;font-weight:800;color:var(--or)}
+@media (prefers-reduced-motion:reduce){.pg.next,.pg.next .arr{animation:none}}
+
+/* compact category row */
+.catbar{position:static;display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;margin:4px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.catbar::-webkit-scrollbar{display:none}
+.cbtn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;font:700 15px 'DM Sans',Arial,sans-serif}
+.cbtn b{display:inline;font-size:16px;font-weight:800}
+.cbtn span{font-size:15px;font-weight:700}
+#feed-top,#cat-top{scroll-margin-top:12px}
+.share{margin:16px 0 0}
+.share .btn{margin-bottom:6px}

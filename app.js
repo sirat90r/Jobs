@@ -14,7 +14,7 @@ var DEFAULT_SETTINGS = {
   introLine: "Free to use. Pick a job, check the pay, and apply on the company's own site.",
   contactEmail: 'contact@example.com',
   menu: [{label:'Home',url:'./index.html'},{label:'Warehouse Jobs',url:'./category.html?c=warehouse'},{label:'Remote Jobs',url:'./category.html?c=remote'},{label:'No Experience Jobs',url:'./category.html?c=noexp'}],
-  pageSize: 10, popular: ['Warehouse','Remote','Cashier','Driver']
+  pageSize: 8, popular: ['Warehouse','Remote','Cashier','Driver']
 };
 var S = { settings: DEFAULT_SETTINGS, jobs: [], ads: null, updated: '', jobsOk: false };
 
@@ -256,7 +256,10 @@ function pagerHtml(box, total, page, size, hrefFor, go) {
     if (!n) box.appendChild(el('span', { 'class': 'small', text: '\u2026' }));
     else box.appendChild(link(String(n), n, n === page, false));
   });
-  box.appendChild(link('Next', page + 1, false, page >= pages));
+  var nx = link('Next', page + 1, false, page >= pages);
+  if (page < pages) { nx.classList.add('next'); nx.textContent = 'Next '; nx.appendChild(el('span', { 'class': 'arr', 'aria-hidden': 'true', text: '\u203A' })); }
+  box.appendChild(nx);
+  box.appendChild(el('div', { 'class': 'small pgx', text: 'Page ' + page + ' of ' + pages }));
 }
 
 /* ---------- list browser (home + category) ---------- */
@@ -383,12 +386,11 @@ function homeExtras() {
   var up = fmtDate(S.updated);
   q('#counter-sub').textContent = today + ' new today' + (up ? ' \u00B7 Updated ' + up : '');
   var box = q('#cat-sections');
+  box.appendChild(el('h2', { text: 'Browse by category' }));
   CAT_KEYS.forEach(function (k, idx) {
-    var list = S.jobs.filter(function (j) { return j.category === k; });
-    var sec = el('section', null, [el('h2', { text: CATS[k].title }), el('p', { 'class': 'meta', text: CATS[k].desc })]);
-    list.slice(0, 3).forEach(function (j) { sec.appendChild(card(j, true)); });
-    sec.appendChild(el('a', { 'class': 'btn btn-o', href: './category.html?c=' + k, text: 'See all ' + list.length + ' jobs' }));
-    box.appendChild(sec);
+    var cnt = S.jobs.filter(function (j) { return j.category === k; }).length;
+    box.appendChild(el('a', { 'class': 'catlink', href: './category.html?c=' + k }, [
+      el('b', { text: CATS[k].title }), el('span', { text: CATS[k].desc }), el('em', { text: cnt + ' jobs \u203A' })]));
     if (idx === 1) box.appendChild(el('div', { 'data-ad': 'H7' }));
   });
   box.appendChild(el('div', { 'data-ad': 'H10' }));
@@ -451,6 +453,14 @@ function jobPage() {
   var pn = q('#pn'); clear(pn);
   pn.appendChild(pv ? el('a', { href: jobUrl(pv), text: '\u2039 Previous job' }) : el('span'));
   pn.appendChild(nx ? el('a', { href: jobUrl(nx), text: 'Next job \u203A' }) : el('span'));
+  var shareUrl = location.origin + location.pathname + '?id=' + encodeURIComponent(j.id), sm = q('#share-msg');
+  q('#share-btn').addEventListener('click', function () {
+    var label = j.title + ' at ' + j.company;
+    if (navigator.share) { navigator.share({ title: label, text: label + (loc(j) ? ' in ' + loc(j) : '') + ' \u2013 ' + payBig(j) + (payUnit(j) ? ' ' + payUnit(j) : ''), url: shareUrl }).catch(function () {}); return; }
+    function done(ok) { sm.textContent = ok ? 'Link copied.' : 'Could not copy. Copy the address from your browser.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(shareUrl).then(function () { done(true); }, function () { done(false); });
+    else { var t = el('textarea', { 'aria-hidden': 'true' }); t.value = shareUrl; t.style.cssText = 'position:fixed;opacity:0'; D.body.appendChild(t); t.select(); var ok = false; try { ok = D.execCommand('copy'); } catch (e) {} D.body.removeChild(t); done(ok); }
+  });
   q('#report-link').setAttribute('href', './safety.html?job=' + encodeURIComponent(j.id) + '#report');
 }
 function checkPage() {
