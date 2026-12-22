@@ -1,0 +1,244 @@
+{
+ "version": 1,
+ "slots": {
+  "H1": {
+   "enabled": true,
+   "type": "banner",
+   "code": ""
+  },
+  "H11": {
+   "enabled": true,
+   "type": "banner",
+   "code": ""
+  },
+  "C1": {
+   "enabled": true,
+   "type": "banner",
+   "code": ""
+  },
+  "J1": {
+   "enabled": true,
+   "type": "banner",
+   "code": ""
+  },
+  "R1": {
+   "enabled": true,
+   "type": "banner",
+   "code": ""
+  },
+  "R3": {
+   "enabled": true,
+   "type": "banner",
+   "code": ""
+  },
+  "S1": {
+   "enabled": true,
+   "type": "banner",
+   "code": ""
+  },
+  "S4": {
+   "enabled": true,
+   "type": "banner",
+   "code": ""
+  },
+  "A1": {
+   "enabled": true,
+   "type": "banner",
+   "code": ""
+  },
+  "K1": {
+   "enabled": true,
+   "type": "banner",
+   "code": ""
+  },
+  "P1": {
+   "enabled": true,
+   "type": "banner",
+   "code": ""
+  },
+  "M1": {
+   "enabled": true,
+   "type": "banner",
+   "code": ""
+  },
+  "D1": {
+   "enabled": true,
+   "type": "banner",
+   "code": ""
+  },
+  "H2": {
+   "enabled": true,
+   "type": "native",
+   "code": "",
+   "afterCard": 2
+  },
+  "H9": {
+   "enabled": true,
+   "type": "native",
+   "code": "",
+   "afterCard": 6
+  },
+  "H4": {
+   "enabled": true,
+   "type": "native",
+   "code": "",
+   "afterCard": 10
+  },
+  "H7": {
+   "enabled": true,
+   "type": "native",
+   "code": ""
+  },
+  "H10": {
+   "enabled": true,
+   "type": "native",
+   "code": ""
+  },
+  "C7": {
+   "enabled": true,
+   "type": "native",
+   "code": "",
+   "afterCard": 0
+  },
+  "C2": {
+   "enabled": true,
+   "type": "native",
+   "code": "",
+   "afterCard": 3
+  },
+  "C4": {
+   "enabled": true,
+   "type": "native",
+   "code": "",
+   "afterCard": 10
+  },
+  "J3": {
+   "enabled": true,
+   "type": "native",
+   "code": ""
+  },
+  "J5": {
+   "enabled": true,
+   "type": "native",
+   "code": ""
+  },
+  "J7": {
+   "enabled": true,
+   "type": "native",
+   "code": ""
+  },
+  "S3": {
+   "enabled": true,
+   "type": "native",
+   "code": ""
+  },
+  "A2": {
+   "enabled": true,
+   "type": "native",
+   "code": ""
+  },
+  "P2": {
+   "enabled": true,
+   "type": "native",
+   "code": ""
+  },
+  "M2": {
+   "enabled": true,
+   "type": "native",
+   "code": ""
+  },
+  "D2": {
+   "enabled": true,
+   "type": "native",
+   "code": ""
+  },
+  "H3": {
+   "enabled": true,
+   "type": "rect300x250",
+   "code": "",
+   "afterCard": 4
+  },
+  "H5": {
+   "enabled": true,
+   "type": "rect300x250",
+   "code": ""
+  },
+  "H8": {
+   "enabled": true,
+   "type": "rect300x250",
+   "code": ""
+  },
+  "C3": {
+   "enabled": true,
+   "type": "rect300x250",
+   "code": "",
+   "afterCard": 6
+  },
+  "C6": {
+   "enabled": true,
+   "type": "rect300x250",
+   "code": ""
+  },
+  "J2": {
+   "enabled": true,
+   "type": "rect300x250",
+   "code": ""
+  },
+  "J4": {
+   "enabled": true,
+   "type": "rect300x250",
+   "code": ""
+  },
+  "R2": {
+   "enabled": true,
+   "type": "rect300x250",
+   "code": ""
+  },
+  "S2": {
+   "enabled": true,
+   "type": "rect300x250",
+   "code": ""
+  },
+  "A3": {
+   "enabled": true,
+   "type": "rect300x250",
+   "code": ""
+  },
+  "K3": {
+   "enabled": true,
+   "type": "rect300x250",
+   "code": ""
+  },
+  "P3": {
+   "enabled": true,
+   "type": "rect300x250",
+   "code": ""
+  },
+  "M3": {
+   "enabled": true,
+   "type": "rect300x250",
+   "code": ""
+  },
+  "D3": {
+   "enabled": true,
+   "type": "rect300x250",
+   "code": ""
+  },
+  "H6": {
+   "enabled": true,
+   "type": "sticky",
+   "code": ""
+  },
+  "C5": {
+   "enabled": true,
+   "type": "sticky",
+   "code": ""
+  },
+  "J6": {
+   "enabled": true,
+   "type": "sticky",
+   "code": ""
+  }
+ },
+ "smartLink": ""
+}

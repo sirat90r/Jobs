@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "siteName": "JobNest USA",
+ "tagline": "US jobs from official employer sites",
+ "introLine": "Free to use. Pick a job, check the pay, and apply on the company's own site.",
+ "contactEmail": "contact@example.com",
+ "menu": [
+  {
+   "label": "Home",
+   "url": "./index.html"
+  },
+  {
+   "label": "Warehouse Jobs",
+   "url": "./category.html?c=warehouse"
+  },
+  {
+   "label": "Remote Jobs",
+   "url": "./category.html?c=remote"
+  },
+  {
+   "label": "No Experience Jobs",
+   "url": "./category.html?c=noexp"
+  }
+ ],
+ "pageSize": 10,
+ "popular": [
+  "Warehouse",
+  "Remote",
+  "Cashier",
+  "Driver"
+ ]
+}

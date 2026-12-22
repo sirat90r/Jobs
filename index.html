@@ -1,11 +1,73 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fresh US Jobs, Updated Daily</title>
-<meta name="description" content="Fresh US jobs, updated daily. Warehouse, remote and no experience jobs with official employer links.">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobNest USA | US jobs from official employer sites</title>
+<meta name="description" content="Find warehouse, remote and no-experience jobs in the US. Check the pay and apply on the official company site. Free to use.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Fresh US Jobs, Updated Daily">
-<meta property="og:description" content="Now hiring near you. Warehouse, remote and no experience jobs. Free to use.">
-<meta property="og:image" content="og-image.png"><!-- PLACEHOLDER: add a 1200x630 image named og-image.png -->
-<link rel="stylesheet" href="style.css">
-</head><body data-page="home"><div id="app"></div><script src="app.js" defer></script></body></html>
+<meta property="og:title" content="JobNest USA | US jobs from official employer sites">
+<meta property="og:description" content="Find warehouse, remote and no-experience jobs in the US. Check the pay and apply on the official company site. Free to use.">
+<meta property="og:image" content="og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23C2410C'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&amp;display=swap"></noscript>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body data-page="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="hd"><a class="logo site-name" href="./index.html">JobNest USA</a><button id="menu-btn" class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>
+<nav id="nav" class="nav" aria-label="Main"><a href="./index.html">Home</a><a href="./category.html?c=warehouse">Warehouse Jobs</a><a href="./category.html?c=remote">Remote Jobs</a><a href="./category.html?c=noexp">No Experience Jobs</a></nav>
+</header>
+<main id="main" class="wrap">
+<h1 data-tagline>US jobs from official employer sites</h1>
+<p class="meta" data-intro>Free to use. Pick a job, check the pay, and apply on the company's own site.</p>
+<div data-ad="H1"></div>
+<div data-load-error hidden></div>
+<div data-needs-jobs>
+<div class="box counter"><div class="num" id="counter-num">0</div><div class="lbl">jobs hiring now</div><div class="sub" id="counter-sub"></div></div>
+<div class="catbar" id="catbar" role="group" aria-label="Job categories"></div>
+<form id="search" class="search" role="search" autocomplete="off">
+<label for="q">What</label><input id="q" type="search" placeholder="Job title or company" enterkeyhint="search">
+<label for="st">Where</label><select id="st"><option value="">All states</option></select>
+<button class="btn btn-p" type="submit">Search jobs</button>
+</form>
+<p class="small" style="margin:8px 0 0">Popular searches</p>
+<div class="row" id="popular"></div>
+<div class="row" id="types" role="group" aria-label="Job type">
+<button type="button" class="chip" data-v="all" aria-pressed="true">All types</button>
+<button type="button" class="chip" data-v="Full-time" aria-pressed="false">Full-time</button>
+<button type="button" class="chip" data-v="Part-time" aria-pressed="false">Part-time</button>
+<button type="button" class="chip" data-v="Weekends" aria-pressed="false">Weekends</button>
+<button type="button" class="chip" data-v="Evenings" aria-pressed="false">Evenings</button>
+</div>
+<label class="small" for="min">Minimum pay</label>
+<select id="min" class="sel"><option value="0">Any pay</option><option value="15">$15 an hour and up</option><option value="18">$18 an hour and up</option><option value="20">$20 an hour and up</option><option value="25">$25 an hour and up</option></select>
+<ul class="trust"><li>Free to use</li><li>Official employer links only</li><li>Never pay to apply</li></ul>
+<div id="feed-top"></div>
+<div class="feed-head"><h2 id="feed-title">All jobs</h2><select id="sort" class="sel" aria-label="Sort jobs"><option value="new">Newest</option><option value="pay">Highest pay</option></select></div>
+<p class="small" id="showing" aria-live="polite"></p>
+<div id="feed"></div>
+<nav id="pager" class="pager" aria-label="Pages"></nav>
+<div id="cat-sections"></div>
+<h2>How it works</h2>
+<ol class="steps"><li>Pick a job with clear pay</li><li>Check what the employer asks for</li><li>Apply on the official company site</li></ol>
+<div data-ad="H11"></div>
+<h2>Browse by state</h2>
+<div class="states" id="states"></div>
+<div data-ad="H5"></div>
+</div>
+<div data-ad="H8"></div>
+<div data-ad="H6"></div>
+</main>
+<footer class="site-footer">
+<p><a href="./about.html">About</a> &middot; <a href="./contact.html">Contact</a> &middot; <a href="./privacy.html">Privacy Policy</a> &middot; <a href="./terms.html">Terms</a> &middot; <a href="./disclaimer.html">Disclaimer</a> &middot; <a href="./safety.html">Scam Safety</a></p>
+<p>We are not the employer. Never pay to apply.</p>
+</footer>
+<script src="./app.js" defer></script>
+</body>
+</html>

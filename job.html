@@ -1,11 +1,64 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fresh US Jobs, Updated Daily</title>
-<meta name="description" content="Fresh US jobs, updated daily. Warehouse, remote and no experience jobs with official employer links.">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job details | JobNest USA</title>
+<meta name="description" content="Check the pay and what the employer asks for. Apply on the official company site.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Fresh US Jobs, Updated Daily">
-<meta property="og:description" content="Now hiring near you. Warehouse, remote and no experience jobs. Free to use.">
-<meta property="og:image" content="og-image.png"><!-- PLACEHOLDER: add a 1200x630 image named og-image.png -->
-<link rel="stylesheet" href="style.css">
-</head><body data-page="job"><div id="app"></div><script src="app.js" defer></script></body></html>
+<meta property="og:title" content="Job details | JobNest USA">
+<meta property="og:description" content="Check the pay and what the employer asks for. Apply on the official company site.">
+<meta property="og:image" content="og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23C2410C'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&amp;display=swap"></noscript>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body data-page="job">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="hd"><a class="logo site-name" href="./index.html">JobNest USA</a><button id="menu-btn" class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>
+<nav id="nav" class="nav" aria-label="Main"><a href="./index.html">Home</a><a href="./category.html?c=warehouse">Warehouse Jobs</a><a href="./category.html?c=remote">Remote Jobs</a><a href="./category.html?c=noexp">No Experience Jobs</a></nav>
+</header>
+<main id="main" class="wrap">
+<div data-load-error hidden></div>
+<div id="job-missing" class="msg" hidden><b>We could not find that job.</b><p>It may have been filled or removed.</p><a class="btn btn-p" href="./index.html">See all jobs</a></div>
+<div id="job-body" data-needs-jobs>
+<p class="crumbs" id="crumbs"></p>
+<h1 id="j-title"></h1>
+<div class="meta" id="j-co" style="font-weight:700"></div>
+<div class="meta" id="j-loc"></div>
+<div class="bigpay" id="j-pay"></div>
+<div class="small" id="j-date"></div>
+<div class="info" id="j-info"></div>
+<p style="margin-top:14px" id="j-summary"></p>
+<div data-ad="J1"></div>
+<div id="req-wrap"><h2>What you need</h2>
+<ul class="req" id="req1"></ul>
+<div data-ad="J2"></div>
+<ul class="req" id="req2"></ul></div>
+<div data-ad="J3"></div>
+<div data-ad="J4"></div>
+<div id="similar-wrap"><h2>Similar jobs</h2><div id="similar"></div></div>
+<div data-ad="J5"></div>
+<div class="actions">
+<a class="btn btn-o" id="check-btn" href="./check.html">Check requirements</a>
+<a class="btn btn-g" id="apply-btn" href="#" target="_blank" rel="noopener noreferrer nofollow">Apply on company site</a>
+</div>
+<div class="warn">Apply only on the employer's official website. Never pay to apply for a job.</div>
+<div class="pn" id="pn"></div>
+<div class="links"><a id="report-link" href="./safety.html#report">Report this job</a><a href="./safety.html">Scam safety tips</a></div>
+<div data-ad="J7"></div>
+</div>
+<div data-ad="J6"></div>
+</main>
+<footer class="site-footer">
+<p><a href="./about.html">About</a> &middot; <a href="./contact.html">Contact</a> &middot; <a href="./privacy.html">Privacy Policy</a> &middot; <a href="./terms.html">Terms</a> &middot; <a href="./disclaimer.html">Disclaimer</a> &middot; <a href="./safety.html">Scam Safety</a></p>
+<p>We are not the employer. Never pay to apply.</p>
+</footer>
+<script src="./app.js" defer></script>
+</body>
+</html>
