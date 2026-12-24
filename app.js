@@ -10,8 +10,8 @@ var CAT_KEYS = ['warehouse', 'remote', 'noexp'];
 var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 var STATES = {AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming',DC:'Washington, DC'};
 var DEFAULT_SETTINGS = {
-  siteName: 'JobNest USA', tagline: 'US jobs from official employer sites',
-  introLine: "Free to use. Pick a job, check the pay, and apply on the company's own site.",
+  siteName: 'JobNest USA', tagline: 'Find Your Dream Job',
+  introLine: 'Discover the latest job opportunities across the United States. Apply easily and build your future.',
   contactEmail: 'contact@example.com',
   menu: [{label:'Home',url:'./index.html'},{label:'Warehouse Jobs',url:'./category.html?c=warehouse'},{label:'Remote Jobs',url:'./category.html?c=remote'},{label:'No Experience Jobs',url:'./category.html?c=noexp'}],
   pageSize: 8, popular: ['Warehouse','Remote','Cashier','Driver']
@@ -218,19 +218,19 @@ function cardWindow(j) {
   return el('div', null, kids);
 }
 function card(j, compact) {
-  var big = el('b', { text: payBig(j) }), unit = payUnit(j);
-  var pay = el('div', { 'class': 'pay' }, [big, unit ? el('small', { text: unit }) : null]);
+  var unit = payUnit(j);
   var t = el('h3', null, [j.title]);
   if (isNew(j)) t.appendChild(el('span', { 'class': 'badge', text: 'New' }));
   var co = el('div', { 'class': 'co' }, [j.company]);
   if (j.sample === true) co.appendChild(el('span', { 'class': 'tag', text: 'Sample' }));
-  var body = el('div', { 'class': 'body' }, [t, co,
-    loc(j) ? el('div', { 'class': 'loc', text: loc(j) }) : null,
-    j.jobType ? el('span', { 'class': 'jt', text: j.jobType }) : null,
+  var top = el('div', { 'class': 'ct' }, [el('span', { 'class': 'av', 'aria-hidden': 'true', text: (j.company.charAt(0) || '?').toUpperCase() }), el('div', null, [t, co])]);
+  var meta = [loc(j), j.jobType].filter(Boolean).join(' \u00B7 ');
+  return el('a', { 'class': 'card' + (compact ? ' compact' : ''), href: jobUrl(j) }, [top,
+    el('div', { 'class': 'pay2' }, [payBig(j), unit ? el('small', { text: ' ' + unit }) : null]),
+    meta ? el('div', { 'class': 'loc', text: meta }) : null,
     ageText(j) ? el('div', { 'class': 'posted', text: ageText(j) }) : null,
     cardWindow(j),
     compact ? null : el('span', { 'class': 'btn btn-p', text: 'View job' })]);
-  return el('a', { 'class': 'card' + (compact ? ' compact' : ''), href: jobUrl(j) }, [pay, body]);
 }
 function pagerHtml(box, total, page, size, hrefFor, go) {
   clear(box);
@@ -382,9 +382,10 @@ function initBrowser(fixedCat) {
 /* ---------- pages ---------- */
 function homeExtras() {
   var n = S.jobs.length, today = S.jobs.filter(function (j) { return age(j) === 0; }).length;
-  q('#counter-num').textContent = String(n);
-  var up = fmtDate(S.updated);
-  q('#counter-sub').textContent = today + ' new today' + (up ? ' \u00B7 Updated ' + up : '');
+  var cos = {}, sts = {};
+  S.jobs.forEach(function (j) { cos[j.company] = 1; if (j.state && j.state !== 'US') sts[j.state] = 1; });
+  q('#st-jobs').textContent = String(n); q('#st-co').textContent = String(Object.keys(cos).length);
+  q('#st-states').textContent = String(Object.keys(sts).length); q('#st-new').textContent = String(today);
   var box = q('#cat-sections');
   box.appendChild(el('h2', { text: 'Browse by category' }));
   CAT_KEYS.forEach(function (k, idx) {

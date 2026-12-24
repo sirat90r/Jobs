@@ -10,7 +10,8 @@
 <meta property="og:description" content="Find warehouse, remote and no-experience jobs in the US. Check the pay and apply on the official company site. Free to use.">
 <meta property="og:image" content="og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23C2410C'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="./favicon.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&amp;display=swap" media="print" onload="this.media='all'">
@@ -20,24 +21,30 @@
 <body data-page="home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-<div class="hd"><a class="logo site-name" href="./index.html">JobNest USA</a><button id="menu-btn" class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>
+<div class="hd"><a class="logo" href="./index.html"><img src="./logo-480.webp" srcset="./logo-480.webp 480w, ./logo-960.webp 960w" sizes="(min-width:768px) 160px, 134px" width="480" height="112" alt="JobNest USA - Find Your Dream Job"></a><button id="menu-btn" class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>
 <nav id="nav" class="nav" aria-label="Main"><a href="./index.html">Home</a><a href="./category.html?c=warehouse">Warehouse Jobs</a><a href="./category.html?c=remote">Remote Jobs</a><a href="./category.html?c=noexp">No Experience Jobs</a></nav>
 </header>
-<main id="main" class="wrap">
-<h1 data-tagline>US jobs from official employer sites</h1>
-<p class="meta" data-intro>Free to use. Pick a job, check the pay, and apply on the company's own site.</p>
-<div data-ad="H1"></div>
-<div data-load-error hidden></div>
-<div data-needs-jobs>
-<div class="box counter"><div class="num" id="counter-num">0</div><div class="lbl">jobs hiring now</div><div class="sub" id="counter-sub"></div></div>
-<div class="catbar" id="catbar" role="group" aria-label="Job categories"></div>
+<section class="hero"><div class="wrap">
+<h1 data-tagline>Find Your Dream Job</h1>
+<p class="lead" data-intro>Discover the latest job opportunities across the United States. Apply easily and build your future.</p>
 <form id="search" class="search" role="search" autocomplete="off">
-<label for="q">What</label><input id="q" type="search" placeholder="Job title or company" enterkeyhint="search">
-<label for="st">Where</label><select id="st"><option value="">All states</option></select>
-<button class="btn btn-p" type="submit">Search jobs</button>
+<div class="f"><label for="q">Job title or company</label><input id="q" type="search" placeholder="e.g. Warehouse Associate" enterkeyhint="search"></div>
+<div class="f"><label for="st">State</label><select id="st"><option value="">All states</option></select></div>
+<button class="btn btn-p" type="submit">Search Jobs</button>
 </form>
-<p class="small" style="margin:8px 0 0">Popular searches</p>
+<p class="hero-l">Popular searches</p>
 <div class="row" id="popular"></div>
+</div></section>
+<main id="main" class="wrap"><div data-load-error hidden></div>
+<div data-needs-jobs>
+<div class="stats">
+<div class="stat"><b id="st-jobs">0</b><span>Open jobs</span></div>
+<div class="stat"><b id="st-co">0</b><span>Companies hiring</span></div>
+<div class="stat"><b id="st-states">0</b><span>States covered</span></div>
+<div class="stat"><b id="st-new">0</b><span>New today</span></div>
+</div>
+<div data-ad="H1"></div>
+<div class="catbar" id="catbar" role="group" aria-label="Job categories"></div>
 <div class="row" id="types" role="group" aria-label="Job type">
 <button type="button" class="chip" data-v="all" aria-pressed="true">All types</button>
 <button type="button" class="chip" data-v="Full-time" aria-pressed="false">Full-time</button>
@@ -47,7 +54,7 @@
 </div>
 <label class="small" for="min">Minimum pay</label>
 <select id="min" class="sel"><option value="0">Any pay</option><option value="15">$15 an hour and up</option><option value="18">$18 an hour and up</option><option value="20">$20 an hour and up</option><option value="25">$25 an hour and up</option></select>
-<ul class="trust"><li>Free to use</li><li>Official employer links only</li><li>Never pay to apply</li></ul>
+<ul class="trust"><li>100% free to use</li><li>Official employer links</li><li>No application fees</li><li>Never pay to apply</li></ul>
 <div id="feed-top"></div>
 <div class="feed-head"><h2 id="feed-title">All jobs</h2><select id="sort" class="sel" aria-label="Sort jobs"><option value="new">Newest</option><option value="pay">Highest pay</option></select></div>
 <p class="small" id="showing" aria-live="polite"></p>
