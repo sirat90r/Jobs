@@ -3,7 +3,7 @@
  "siteName": "JobNest USA",
  "tagline": "Find Your Dream Job",
  "introLine": "Discover the latest job opportunities across the United States. Apply easily and build your future.",
- "contactEmail": "contact@example.com",
+ "contactEmail": "jobnestusa@gmail.com",
  "menu": [
   {
    "label": "Home",
@@ -22,7 +22,7 @@
    "url": "./category.html?c=noexp"
   }
  ],
- "pageSize": 20,
+ "pageSize": 8,
  "popular": [
   "Warehouse",
   "Remote",

@@ -238,6 +238,36 @@
    "enabled": true,
    "type": "sticky",
    "code": ""
+  },
+  "K2": {
+   "enabled": true,
+   "type": "native",
+   "code": ""
+  },
+  "A4": {
+   "enabled": true,
+   "type": "sticky",
+   "code": ""
+  },
+  "K4": {
+   "enabled": true,
+   "type": "sticky",
+   "code": ""
+  },
+  "P4": {
+   "enabled": true,
+   "type": "sticky",
+   "code": ""
+  },
+  "M4": {
+   "enabled": true,
+   "type": "sticky",
+   "code": ""
+  },
+  "D4": {
+   "enabled": true,
+   "type": "sticky",
+   "code": ""
   }
  },
  "smartLink": ""
