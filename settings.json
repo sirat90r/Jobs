@@ -61,22 +61,6 @@
   {
    "id": "cleaning",
    "name": "Cleaning"
-  },
-  {
-   "id": "security",
-   "name": "Security"
-  },
-  {
-   "id": "healthcare",
-   "name": "Healthcare"
-  },
-  {
-   "id": "construction",
-   "name": "Construction & Labor"
-  },
-  {
-   "id": "office",
-   "name": "Office & Data Entry"
   }
  ]
 }
