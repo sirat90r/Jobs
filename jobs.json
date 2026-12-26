@@ -1,7 +1,27 @@
 {
  "version": 1,
- "updated": "2026-12-26T13:03:53Z",
+ "updated": "2026-12-26T18:56:16Z",
  "jobs": [
+  {
+   "id": "warehouse-associate-seasonal-miami-107",
+   "status": "draft",
+   "title": "Warehouse Associate – Seasonal",
+   "company": "OnTrac",
+   "city": "Miami",
+   "state": "FL",
+   "pay": "$18/hour",
+   "payMin": 18,
+   "payMax": 18,
+   "category": "warehouse",
+   "jobType": "Full-time",
+   "schedule": [],
+   "postedDate": "2026-12-24",
+   "summary": "Join OnTrac as a Seasonal Warehouse Associate. Help the warehouse team unload, sort, organize, move, and load packages for delivery.",
+   "requirements": [],
+   "apply": "https://jobs.dayforcehcm.com/en-US/ontrac/CANDIDATEPORTAL/jobs/78770://",
+   "applyStart": "2026-12-25",
+   "applyEnd": "2027-01-31"
+  },
   {
    "id": "utrh-remote-479",
    "status": "published",
@@ -35,13 +55,13 @@
    "sample": true,
    "title": "Utrh",
    "company": "Etyt",
-   "city": "Remote",
-   "state": "US",
+   "city": "Jg",
+   "state": "AL",
    "pay": "$12–$15/hour",
    "payMin": 12,
    "payMax": 15,
-   "category": "remote",
-   "jobType": "Full-time",
+   "category": "noexp",
+   "jobType": "Part-time",
    "schedule": [
     "Nights"
    ],
