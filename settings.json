@@ -28,5 +28,55 @@
   "Remote",
   "Cashier",
   "Driver"
+ ],
+ "categories": [
+  {
+   "id": "warehouse",
+   "name": "Warehouse"
+  },
+  {
+   "id": "remote",
+   "name": "Remote"
+  },
+  {
+   "id": "noexp",
+   "name": "No Experience"
+  },
+  {
+   "id": "delivery",
+   "name": "Delivery & Driving"
+  },
+  {
+   "id": "customer-service",
+   "name": "Customer Service"
+  },
+  {
+   "id": "retail",
+   "name": "Retail & Store"
+  },
+  {
+   "id": "food",
+   "name": "Food & Restaurant"
+  },
+  {
+   "id": "cleaning",
+   "name": "Cleaning"
+  },
+  {
+   "id": "security",
+   "name": "Security"
+  },
+  {
+   "id": "healthcare",
+   "name": "Healthcare"
+  },
+  {
+   "id": "construction",
+   "name": "Construction & Labor"
+  },
+  {
+   "id": "office",
+   "name": "Office & Data Entry"
+  }
  ]
 }
