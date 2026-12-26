@@ -1,7 +1,34 @@
 {
  "version": 1,
- "updated": "2026-12-26T12:59:43Z",
+ "updated": "2026-12-26T13:03:53Z",
  "jobs": [
+  {
+   "id": "utrh-remote-479",
+   "status": "published",
+   "title": "Utrh",
+   "company": "Etyt",
+   "city": "Remote",
+   "state": "US",
+   "pay": "$12–$15/hour",
+   "payMin": 12,
+   "payMax": 15,
+   "category": "remote",
+   "jobType": "Full-time",
+   "schedule": [
+    "Nights"
+   ],
+   "postedDate": "2026-12-26",
+   "summary": "Dggddhgfffhhrrrghhfjrfhhtrgt",
+   "requirements": [
+    "Ddg",
+    "Dhhddhg",
+    "Dhsyey"
+   ],
+   "apply": "https://ffdsd.com",
+   "openings": 58,
+   "applyStart": "2026-12-27",
+   "applyEnd": "2026-12-31"
+  },
   {
    "id": "utrh-remote-846",
    "status": "published",
