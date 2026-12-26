@@ -69,7 +69,7 @@
   "H2": {
    "enabled": true,
    "type": "native",
-   "code": "",
+   "code": "<script>\n  atOptions = {\n    'key' : '375730ffbfc376031aa8ecec04f0edb0',\n    'format' : 'iframe',\n    'height' : 90,\n    'width' : 728,\n    'params' : {}\n  };\n</script>\n<script data-cfasync=\"false\" src=\"https://bauval.org/22/375730ffbfc376031aa8ecec04f0edb0\"></script>",
    "afterCard": 2
   },
   "H9": {
