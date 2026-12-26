@@ -4,7 +4,7 @@
   "H1": {
    "enabled": true,
    "type": "banner",
-   "code": ""
+   "code": "<script>\n  atOptions = {\n    'key' : '375730ffbfc376031aa8ecec04f0edb0',\n    'format' : 'iframe',\n    'height' : 90,\n    'width' : 728,\n    'params' : {}\n  };\n</script>\n<script data-cfasync=\"false\" src=\"https://bauval.org/22/375730ffbfc376031aa8ecec04f0edb0\"></script>"
   },
   "H11": {
    "enabled": true,
@@ -235,36 +235,6 @@
    "code": ""
   },
   "J6": {
-   "enabled": true,
-   "type": "sticky",
-   "code": ""
-  },
-  "K2": {
-   "enabled": true,
-   "type": "native",
-   "code": ""
-  },
-  "A4": {
-   "enabled": true,
-   "type": "sticky",
-   "code": ""
-  },
-  "K4": {
-   "enabled": true,
-   "type": "sticky",
-   "code": ""
-  },
-  "P4": {
-   "enabled": true,
-   "type": "sticky",
-   "code": ""
-  },
-  "M4": {
-   "enabled": true,
-   "type": "sticky",
-   "code": ""
-  },
-  "D4": {
    "enabled": true,
    "type": "sticky",
    "code": ""
