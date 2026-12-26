@@ -49,18 +49,6 @@
   {
    "id": "customer-service",
    "name": "Customer Service"
-  },
-  {
-   "id": "retail",
-   "name": "Retail & Store"
-  },
-  {
-   "id": "food",
-   "name": "Food & Restaurant"
-  },
-  {
-   "id": "cleaning",
-   "name": "Cleaning"
   }
  ]
 }
