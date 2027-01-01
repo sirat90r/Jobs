@@ -1,5 +1,29 @@
 {
  "version": 1,
- "updated": "2026-12-21T09:00:00Z",
- "jobs": []
+ "updated": "2027-01-01T14:16:04Z",
+ "jobs": [
+  {
+   "id": "sirats-hotele-manajment-bshs-641",
+   "status": "published",
+   "title": "Sirats hotele manajment",
+   "company": "Sirat hotel",
+   "city": "Bshs",
+   "state": "MI",
+   "pay": "$15–$16/hour",
+   "payMin": 15,
+   "payMax": 16,
+   "category": "food",
+   "jobType": "Part-time",
+   "schedule": [
+    "Evenings"
+   ],
+   "postedDate": "2027-01-01",
+   "details": "Hshsgsjsdidoshdgdsd\n\nD\nD\nD\nD\nD\nD\nD\nD\nD\nD\nD\nD\nD\nD\n\nX\nD\nD\nD\nDd\n\nD\nD\nD\nD\nD\nD\nD",
+   "code": "111111",
+   "apply": "https://mysexypic800.blogspot.com",
+   "openings": 180,
+   "applyStart": "2027-01-01",
+   "applyEnd": "2027-01-31"
+  }
+ ]
 }
