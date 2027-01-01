@@ -1,8 +1,8 @@
 {
  "version": 1,
  "siteName": "JobNest USA",
- "tagline": "Find Your Dream Job",
- "introLine": "Discover the latest job opportunities across the United States. Apply easily and build your future.",
+ "tagline": "Part-time, remote and weekend jobs for beginners",
+ "introLine": "Free to use. Apply on the official company site.",
  "contactEmail": "jobnestusa@gmail.com",
  "menu": [
   {
@@ -10,12 +10,16 @@
    "url": "./index.html"
   },
   {
-   "label": "Warehouse Jobs",
-   "url": "./category.html?c=warehouse"
-  },
-  {
    "label": "Remote Jobs",
    "url": "./category.html?c=remote"
+  },
+  {
+   "label": "Part-Time Jobs",
+   "url": "./category.html?c=parttime"
+  },
+  {
+   "label": "Weekend Jobs",
+   "url": "./category.html?c=weekend"
   },
   {
    "label": "No Experience Jobs",
@@ -23,32 +27,5 @@
   }
  ],
  "pageSize": 8,
- "popular": [
-  "Warehouse",
-  "Remote",
-  "Cashier",
-  "Driver"
- ],
- "categories": [
-  {
-   "id": "warehouse",
-   "name": "Warehouse"
-  },
-  {
-   "id": "remote",
-   "name": "Remote"
-  },
-  {
-   "id": "noexp",
-   "name": "No Experience"
-  },
-  {
-   "id": "delivery",
-   "name": "Delivery & Driving"
-  },
-  {
-   "id": "customer-service",
-   "name": "Customer Service"
-  }
- ]
+ "popular": []
 }

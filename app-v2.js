@@ -1,34 +1,25 @@
 (function () {
 'use strict';
-var BUILD = '2026.12.27';
+var BUILD = '2027.01.01';
 var D = document, PAGE = D.body.getAttribute('data-page') || 'static';
 var CATS = {
-  warehouse: { name: 'Warehouse', title: 'Warehouse Jobs', desc: 'Packing, loading, forklift and shipping jobs.' },
   remote: { name: 'Remote', title: 'Remote Jobs', desc: 'Work from home jobs.' },
+  parttime: { name: 'Part-Time', title: 'Part-Time Jobs', desc: 'Jobs with fewer hours, for extra income.' },
+  weekend: { name: 'Weekend', title: 'Weekend Jobs', desc: 'Saturday and Sunday work.' },
   noexp: { name: 'No Experience', title: 'No Experience Jobs', desc: 'Jobs that train you on the first day.' }
 };
-var CAT_KEYS = ['warehouse', 'remote', 'noexp'];
-function setCats(list) {
-  var keys = [];
-  (list || []).forEach(function (c) {
-    if (!c || !c.id || !c.name) return;
-    var old = CATS[c.id];
-    CATS[c.id] = old && old.name === c.name ? old : { name: c.name, title: c.name + ' Jobs', desc: c.name + ' job openings.' };
-    keys.push(c.id);
-  });
-  if (!keys.length) return;
-  Object.keys(CATS).forEach(function (k) { if (keys.indexOf(k) < 0) delete CATS[k]; });
-  CAT_KEYS = keys;
+var CAT_KEYS = ['remote', 'parttime', 'weekend', 'noexp'];
+function inCat(j, k) {
+  return j.category === k || (k === 'parttime' && j.jobType === 'Part-time') || (k === 'weekend' && (j.schedule || []).indexOf('Weekends') > -1);
 }
 var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 var STATES = {AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming',DC:'Washington, DC'};
 var DEFAULT_SETTINGS = {
-  categories: [{"id": "warehouse", "name": "Warehouse"}, {"id": "remote", "name": "Remote"}, {"id": "noexp", "name": "No Experience"}],
-  siteName: 'JobNest USA', tagline: 'Find Your Dream Job',
+  siteName: 'JobNest USA', tagline: 'Part-time, remote and weekend jobs for beginners',
   introLine: 'Discover the latest job opportunities across the United States. Apply easily and build your future.',
   contactEmail: 'jobnestusa@gmail.com',
-  menu: [{label:'Home',url:'./index.html'},{label:'Warehouse Jobs',url:'./category.html?c=warehouse'},{label:'Remote Jobs',url:'./category.html?c=remote'},{label:'No Experience Jobs',url:'./category.html?c=noexp'}],
-  pageSize: 8, popular: ['Warehouse','Remote','Cashier','Driver']
+  menu: [{label:'Home',url:'./index.html'},{label:'Remote Jobs',url:'./category.html?c=remote'},{label:'Part-Time Jobs',url:'./category.html?c=parttime'},{label:'Weekend Jobs',url:'./category.html?c=weekend'},{label:'No Experience Jobs',url:'./category.html?c=noexp'}],
+  pageSize: 8, popular: []
 };
 var S = { settings: DEFAULT_SETTINGS, jobs: [], ads: null, updated: '', jobsOk: false };
 
@@ -106,6 +97,12 @@ function payNum(j) { return isNum(j.payMax) ? j.payMax : (isNum(j.payMin) ? j.pa
 function loc(j) { return j.city && j.state ? j.city + ', ' + j.state : (j.city || j.state || ''); }
 function catTitle(j) { return CATS[j.category] ? CATS[j.category].title : 'Jobs'; }
 function jobUrl(j) { return './job.html?id=' + encodeURIComponent(j.id); }
+function jobCode(j) {
+  if (/^\d{6}$/.test(String(j.code || ''))) return String(j.code);
+  var h = 0;
+  for (var i = 0; i < j.id.length; i++) h = (h * 31 + j.id.charCodeAt(i)) % 900000;
+  return String(100000 + h);
+}
 function validJob(j) {
   return j && j.status === 'published' && typeof j.id === 'string' && j.id && typeof j.title === 'string' && j.title &&
     typeof j.company === 'string' && j.company && isHttps(j.apply);
@@ -236,15 +233,6 @@ function cardWindow(j) {
   if (w.left) kids.push(el('div', { 'class': 'dl' + (w.urgent ? ' urgent' : ''), text: w.left }));
   return el('div', null, kids);
 }
-function rich(box, text) {
-  var ul = null;
-  String(text).split('\n').forEach(function (raw) {
-    var l = raw.trim(), b = /^[-*\u2022]\s*(.+)/.exec(l);
-    if (b) { if (!ul) { ul = el('ul'); box.appendChild(ul); } ul.appendChild(el('li', { text: b[1] })); return; }
-    ul = null; if (!l) return;
-    box.appendChild(/:$/.test(l) && l.length < 60 ? el('h3', { text: l.slice(0, -1) }) : el('p', { text: l }));
-  });
-}
 function card(j, compact) {
   var unit = payUnit(j);
   var t = el('h3', null, [j.title]);
@@ -252,13 +240,12 @@ function card(j, compact) {
   var co = el('div', { 'class': 'co' }, [j.company]);
   if (j.sample === true) co.appendChild(el('span', { 'class': 'tag', text: 'Sample' }));
   var top = el('div', { 'class': 'ct' }, [el('span', { 'class': 'av', 'aria-hidden': 'true', text: (j.company.charAt(0) || '?').toUpperCase() }), el('div', null, [t, co])]);
-  var meta = [loc(j), j.jobType].filter(Boolean).join(' \u00B7 ');
+  var meta = [loc(j), j.jobType, 'Code ' + j.code].filter(Boolean).join(' \u00B7 ');
   return el('a', { 'class': 'card' + (compact ? ' compact' : ''), href: jobUrl(j) }, [top,
     el('div', { 'class': 'pay2' }, [payBig(j), unit ? el('small', { text: ' ' + unit }) : null]),
     meta ? el('div', { 'class': 'loc', text: meta }) : null,
     ageText(j) ? el('div', { 'class': 'posted', text: ageText(j) }) : null,
     cardWindow(j),
-    j.code ? el('div', { 'class': 'jid', text: 'Job ID: ' + j.code }) : null,
     compact ? null : el('span', { 'class': 'btn btn-p', text: 'View job' })]);
 }
 function pagerHtml(box, total, page, size, hrefFor, go) {
@@ -267,7 +254,7 @@ function pagerHtml(box, total, page, size, hrefFor, go) {
   if (pages <= 1) return;
   function link(label, n, cur, off) {
     var a = el('a', { 'class': 'pg' + (off ? ' off' : ''), href: hrefFor(n), 'aria-current': cur ? 'page' : null, 'aria-label': /^\d+$/.test(label) ? 'Page ' + label : label, text: label });
-    a.addEventListener('click', function (e) { e.preventDefault(); if (!off) go(n); });
+    if (off) a.addEventListener('click', function (e) { e.preventDefault(); });
     return a;
   }
   box.appendChild(link('Previous', page - 1, false, page <= 1));
@@ -299,7 +286,7 @@ function initBrowser(fixedCat) {
   function readState() {
     var c = fixedCat || param('cat');
     return {
-      cat: CATS[c] ? c : 'all', q: param('q') || '', city: param('city') || '', co: param('co') || '', st: param('st') || '',
+      cat: CATS[c] ? c : 'all', q: param('q') || '', st: param('st') || '',
       type: ['Full-time', 'Part-time'].indexOf(param('type')) > -1 ? param('type') : 'all',
       shift: SHIFTS.indexOf(param('shift') || param('type')) > -1 ? (param('shift') || param('type')) : 'all',
       days: [1, 3, 7].indexOf(+param('days')) > -1 ? +param('days') : 0,
@@ -314,8 +301,6 @@ function initBrowser(fixedCat) {
     if (s.q) o.push('q=' + encodeURIComponent(s.q));
     if (s.st) o.push('st=' + encodeURIComponent(s.st));
     if (s.type !== 'all') o.push('type=' + encodeURIComponent(s.type));
-    if (s.city) o.push('city=' + encodeURIComponent(s.city));
-    if (s.co) o.push('co=' + encodeURIComponent(s.co));
     if (s.shift !== 'all') o.push('shift=' + s.shift);
     if (s.days) o.push('days=' + s.days);
     if (s.min) o.push('min=' + s.min);
@@ -324,16 +309,14 @@ function initBrowser(fixedCat) {
     return '?' + o.join('&');
   }
   function matches(j) {
-    if (st.cat !== 'all' && j.category !== st.cat) return false;
+    if (st.cat !== 'all' && !inCat(j, st.cat)) return false;
     if (st.st && j.state !== st.st) return false;
     if (st.type !== 'all' && j.jobType !== st.type) return false;
     if (st.shift !== 'all' && (j.schedule || []).indexOf(st.shift) < 0) return false;
-    if (st.city && j.city !== st.city) return false;
-    if (st.co && j.company !== st.co) return false;
     if (st.days && !(age(j) <= st.days)) return false;
     if (st.min && payNum(j) < st.min) return false;
     if (st.q) {
-      var hay = [j.title, j.company, j.city, j.state, CATS[j.category] ? CATS[j.category].name : '', j.jobType, j.code].join(' ').toLowerCase();
+      var hay = [j.code, j.title, j.company, j.city, j.state, CATS[j.category] ? CATS[j.category].name : '', j.jobType].join(' ').toLowerCase();
       var words = st.q.toLowerCase().split(/\s+/).filter(Boolean);
       for (var i = 0; i < words.length; i++) if (hay.indexOf(words[i]) < 0) return false;
     }
@@ -344,6 +327,10 @@ function initBrowser(fixedCat) {
     var s = q('#st'); if (s) s.value = st.st;
     var m = q('#min'); if (m) m.value = String(st.min);
     var o = q('#sort'); if (o) o.value = st.sort;
+    qa('#types .chip').forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-v') === st.type ? 'true' : 'false'); });
+    qa('#shifts .chip').forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-v') === st.shift ? 'true' : 'false'); });
+    var fs = q('#fst'); if (fs) fs.value = st.st;
+    var dy = q('#days'); if (dy) dy.value = String(st.days);
     qa('#catbar .cbtn').forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-v') === st.cat ? 'true' : 'false'); });
   }
   function render(push) {
@@ -358,10 +345,10 @@ function initBrowser(fixedCat) {
     var sh = q('#showing'); if (sh) sh.hidden = !S.jobs.length; if (sh) sh.textContent = 'Showing ' + items.length + ' of ' + total + ' jobs';
     var feed = q('#feed'); clear(feed);
     if (!items.length) {
-      var reset = el('button', { 'class': 'btn btn-o', type: 'button', text: 'Clear filters' });
+      var reset = el('button', { 'class': 'btn btn-o', type: 'button', text: 'Show all jobs' });
       reset.addEventListener('click', function () { clearAll(); });
       if (!S.jobs.length) feed.appendChild(el('div', { 'class': 'msg' }, [el('b', { text: 'New jobs coming soon' })]));
-      else feed.appendChild(el('div', { 'class': 'msg' }, [el('b', { text: 'No jobs match your search.' }), el('p', { text: 'Try a different word or clear the filters.' }), reset]));
+      else feed.appendChild(el('div', { 'class': 'msg' }, [el('b', { text: 'No jobs match your search.' }), el('p', { text: 'Try a different word or show all jobs.' }), reset]));
     } else {
       var at = {};
       feedAds.forEach(function (fa) {
@@ -383,79 +370,16 @@ function initBrowser(fixedCat) {
     try { history[push ? 'pushState' : 'replaceState'](null, '', url + location.hash); } catch (e) {}
     refreshAds();
   }
-  var SHIFTS = ['Mornings', 'Evenings', 'Weekends', 'Nights'];
+  var SHIFTS = ['Mornings', 'Evenings', 'Weekends'];
   var panelUi = null;
-  function clearAll() { st = { cat: fixedCat || 'all', q: '', st: '', city: '', co: '', type: 'all', shift: 'all', days: 0, min: 0, sort: 'new', p: 1 }; sync(); render(); }
-  function countWith(patch) {
-    var keep = st, t = {}; Object.keys(keep).forEach(function (k) { t[k] = keep[k]; }); Object.keys(patch).forEach(function (k) { t[k] = patch[k]; });
-    st = t; var n = S.jobs.filter(matches).length; st = keep; return n;
-  }
-  function fill(sel, key, any, items, anyValue) {
-    clear(sel);
-    var p = {}; p[key] = anyValue;
-    sel.appendChild(el('option', { value: String(anyValue), text: any }));
-    items.forEach(function (it) {
-      var x = {}; x[key] = it[0]; if (key === 'st') x.city = '';
-      var n = countWith(x);
-      if (n || st[key] === it[0]) sel.appendChild(el('option', { value: String(it[0]), text: it[1] + ' (' + n + ')' }));
-    });
-    sel.value = String(st[key]);
-  }
-  function uniq(f) { var o = {}; S.jobs.forEach(function (j) { var v = f(j); if (v) o[v] = 1; }); return Object.keys(o).sort(); }
+  function clearAll() { st = { cat: fixedCat || 'all', q: '', st: '', type: 'all', shift: 'all', days: 0, min: 0, sort: 'new', p: 1 }; sync(); render(); }
   function updatePanel(total) {
     var fs = q('#fst'); if (fs) fs.value = st.st;
     if (!panelUi) return;
-    var x = panelUi.sel, same = function (v) { return [v, v]; };
-    fill(x.cat, 'cat', 'All categories', CAT_KEYS.map(function (k) { return [k, CATS[k].name]; }), 'all');
-    if (fixedCat) x.cat.value = fixedCat;
-    fill(x.st, 'st', 'All states', uniq(function (j) { return j.state; }).map(function (v) { return [v, STATES[v] || v]; }), '');
-    fill(x.city, 'city', 'All cities', uniq(function (j) { return !st.st || j.state === st.st ? j.city : ''; }).map(same), '');
-    fill(x.co, 'co', 'All companies', uniq(function (j) { return j.company; }).map(same), '');
-    fill(x.type, 'type', 'All types', [['Full-time', 'Full-time'], ['Part-time', 'Part-time']], 'all');
-    fill(x.shift, 'shift', 'Any shift', SHIFTS.map(same), 'all');
-    fill(x.min, 'min', 'Any pay', panelUi.pays, 0);
-    fill(x.days, 'days', 'Any time', [[1, 'Last 24 hours'], [3, 'Last 3 days'], [7, 'Last 7 days']], 0);
-    var n = [!fixedCat && st.cat !== 'all', st.st, st.city, st.co, st.type !== 'all', st.shift !== 'all', st.days, st.min].filter(Boolean).length;
-    panelUi.open.textContent = '\u2630 Filter Jobs' + (n ? ' (' + n + ')' : '');
+    var n = [!fixedCat && st.cat !== 'all', st.st, st.type !== 'all', st.shift !== 'all', st.days, st.min].filter(Boolean).length;
+    panelUi.open.textContent = 'Filter' + (n ? ' (' + n + ')' : '');
     panelUi.count.textContent = n ? String(n) : '';
     panelUi.show.textContent = 'Show ' + total + (total === 1 ? ' job' : ' jobs');
-  }
-  function buildPanel() {
-    var mark = q(fixedCat ? '#cat-top' : '#feed-top'), pager = q('#pager'), mainEl = q('main');
-    if (!mark || !pager) return;
-    var pays = qa('#min option').filter(function (o) { return +o.value > 0; }).map(function (o) { return [+o.value, o.textContent]; });
-    ['#types', 'label[for=min]', '#min'].forEach(function (s) { var n = q(s); if (n) n.parentNode.removeChild(n); });
-    var openBtn = el('button', { 'class': 'fopen', type: 'button', 'aria-expanded': 'false' });
-    var toggle = el('button', { 'class': 'ftog', type: 'button' }), count = el('span', { 'class': 'fn' });
-    var x = el('button', { 'class': 'fx', type: 'button', 'aria-label': 'Close filters', text: '\u00D7' });
-    var clr = el('button', { 'class': 'chip', type: 'button', text: 'Clear all' }), show = el('button', { 'class': 'btn btn-p', type: 'button' });
-    var sel = {}, body = el('div', { 'class': 'fbody' });
-    [['cat', 'Category'], ['st', 'State'], ['city', 'City'], ['co', 'Company'], ['min', 'Minimum pay'], ['type', 'Job type'], ['shift', 'Shift'], ['days', 'Date posted']].forEach(function (d) {
-      var key = d[0], s = el('select', { 'class': 'sel', id: 'f-' + key });
-      sel[key] = s;
-      body.appendChild(el('label', { 'class': 'fh', 'for': 'f-' + key, text: d[1] })); body.appendChild(s);
-      s.addEventListener('change', function () {
-        if (key === 'cat' && fixedCat) { location.href = s.value === 'all' ? './index.html' : './category.html?c=' + encodeURIComponent(s.value); return; }
-        st[key] = key === 'min' || key === 'days' ? +s.value : s.value; if (key === 'st') st.city = ''; st.p = 1; sync(); render();
-      });
-    });
-    var aside = el('aside', { 'class': 'fp', 'aria-label': 'Filters' }, [el('div', { 'class': 'ftop' }, [el('b', { text: '\u2630 Filter Jobs' }), count, toggle, x]), body, el('div', { 'class': 'ffoot' }, [clr, show])]);
-    var shade = el('div', { 'class': 'fshade' }), main = el('div', { 'class': 'fr' }), layout = el('div', { 'class': 'fl' }, [aside, main]);
-    mark.parentNode.insertBefore(layout, mark);
-    var n = mark; while (n) { var next = n.nextSibling; main.appendChild(n); if (n === pager) break; n = next; }
-    mainEl.insertBefore(openBtn, mainEl.firstChild);
-    layout.appendChild(shade);
-    function sheet(on) { aside.classList.toggle('open', on); shade.classList.toggle('open', on); D.body.classList.toggle('noscroll', on); openBtn.setAttribute('aria-expanded', on ? 'true' : 'false'); (on ? x : openBtn).focus({ preventScroll: true }); }
-    function collapse(off) { layout.classList.toggle('closed', off); toggle.textContent = off ? '\u25B6' : '\u25C0'; toggle.setAttribute('aria-label', off ? 'Show filters' : 'Hide filters'); toggle.setAttribute('aria-expanded', off ? 'false' : 'true'); }
-    var saved = false; try { saved = localStorage.getItem('jn-filters') === '1'; } catch (e) {}
-    collapse(saved);
-    toggle.addEventListener('click', function () { var off = !layout.classList.contains('closed'); collapse(off); try { localStorage.setItem('jn-filters', off ? '1' : '0'); } catch (e) {} });
-    openBtn.addEventListener('click', function () { sheet(true); });
-    [x, shade, show].forEach(function (b) { b.addEventListener('click', function () { sheet(false); }); });
-    D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && aside.classList.contains('open')) sheet(false); });
-    window.matchMedia('(min-width:900px)').addListener(function () { if (aside.classList.contains('open')) sheet(false); });
-    clr.addEventListener('click', clearAll);
-    panelUi = { open: openBtn, count: count, show: show, sel: sel, pays: pays };
   }
   st = readState();
   var sel = q('#st');
@@ -480,23 +404,15 @@ function initBrowser(fixedCat) {
   var cb = q('#catbar');
   if (cb) {
     var defs = [['all', 'All jobs', S.jobs.length]].concat(CAT_KEYS.map(function (k) {
-      return [k, CATS[k].name, S.jobs.filter(function (j) { return j.category === k; }).length];
+      return [k, CATS[k].name, S.jobs.filter(function (j) { return inCat(j, k); }).length];
     }));
-    var shown = 0;
     defs.forEach(function (d) {
       var b = el('button', { 'class': 'cbtn', type: 'button', 'data-v': d[0], 'aria-pressed': 'false' }, [el('b', { text: String(d[2]) }), el('span', { text: d[1] })]);
       b.addEventListener('click', function () { st.cat = d[0]; st.p = 1; sync(); render(); var t = q('#feed-top'); if (t) t.scrollIntoView(); });
-      if (d[0] !== 'all' && (!d[2] && S.jobs.length || ++shown > 4)) b.hidden = true;
       cb.appendChild(b);
     });
-    if (qa('.cbtn[hidden]', cb).length) {
-      var more = el('button', { 'class': 'chip', type: 'button', text: 'More' });
-      more.addEventListener('click', function () { qa('.cbtn', cb).forEach(function (c) { c.hidden = false; }); more.hidden = true; });
-      cb.appendChild(more);
-    }
   }
   window.addEventListener('popstate', function () { st = readState(); sync(); render(); });
-  buildPanel();
   sync(); render();
   if (location.hash === '#feed-top') { var ft = q('#feed-top'); if (ft) ft.scrollIntoView(); }
 }
@@ -508,17 +424,8 @@ function homeExtras() {
   S.jobs.forEach(function (j) { cos[j.company] = 1; if (j.state && j.state !== 'US') sts[j.state] = 1; });
   setText('#st-jobs', String(n)); setText('#st-co', String(Object.keys(cos).length));
   setText('#st-states', String(Object.keys(sts).length)); setText('#st-new', String(today));
-  var box = q('#cat-sections');
-  box.appendChild(el('h2', { text: 'Browse by category' }));
-  var has = CAT_KEYS.filter(function (k) { return S.jobs.some(function (x) { return x.category === k; }); });
-  (has.length ? has : CAT_KEYS.slice(0, 3)).forEach(function (k, idx) {
-    var cnt = S.jobs.filter(function (j) { return j.category === k; }).length;
-    box.appendChild(el('a', { 'class': 'catlink', href: './category.html?c=' + k }, [
-      el('b', { text: CATS[k].title }), el('span', { text: CATS[k].desc }), el('em', { text: cnt + ' jobs \u203A' })]));
-    if (idx === 0 && (has.length || 3) === 1 || idx === 1) box.appendChild(el('div', { 'data-ad': 'H7' }));
-  });
-  box.appendChild(el('div', { 'data-ad': 'H10' }));
   var states = q('#states'), counts = {};
+  if (!states) return;
   S.jobs.forEach(function (j) { if (j.state && j.state !== 'US') counts[j.state] = (counts[j.state] || 0) + 1; });
   Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a] || (a < b ? -1 : 1); }).forEach(function (s) {
     states.appendChild(el('a', { href: './index.html?st=' + s + '#feed-top', text: (STATES[s] || s) + ' (' + counts[s] + ')' }));
@@ -534,6 +441,8 @@ function categoryPage() {
   return c;
 }
 function jobPage() {
+  var cj = S.jobs.filter(function (x) { return x.id === param('id'); })[0];
+  if (cj) setTimeout(function () { var t = q('h1'); if (t) t.parentNode.insertBefore(el('p', { 'class': 'small', text: 'Job code: ' + cj.code }), t.nextSibling); }, 0);
   var j = null, id = param('id');
   S.jobs.forEach(function (x) { if (x.id === id) j = x; });
   if (!j) { q('#job-body').hidden = true; q('#job-missing').hidden = false; return; }
@@ -549,9 +458,8 @@ function jobPage() {
   if (j.sample === true) co.appendChild(el('span', { 'class': 'tag', text: 'Sample' }));
   q('#j-loc').textContent = [loc(j), j.jobType].filter(Boolean).join(' \u00B7 ');
   q('#j-pay').textContent = (isNum(j.payMin) ? payBig(j) : (j.pay || '')) + (payUnit(j) ? ' ' + payUnit(j) : '');
-  q('#j-date').textContent = ageText(j) + (j.sample === true ? (ageText(j) ? ' \u00B7 ' : '') + 'Sample job' : '') + (j.code ? ' \u00B7 Job ID: ' + j.code : '');
-  q('#j-summary').textContent = j.details ? '' : (j.summary || '');
-  if (j.details) { var dt = el('div', { 'class': 'jd' }); rich(dt, j.details); var sm = q('#j-summary'); sm.parentNode.insertBefore(dt, sm.nextSibling); sm.hidden = true; }
+  q('#j-date').textContent = ageText(j) + (j.sample === true ? (ageText(j) ? ' \u00B7 ' : '') + 'Sample job' : '');
+  q('#j-summary').textContent = j.summary || '';
   var wi = windowInfo(j), op = openings(j), cells = [];
   if (op) cells.push(['Openings', op.replace(' openings', '').replace(' opening', '')]);
   if (!isNaN(j._start)) cells.push(['Apply from', dayStr(j._start, true)]);
@@ -560,7 +468,7 @@ function jobPage() {
   var inf = q('#j-info');
   if (cells.length) cells.forEach(function (c) { inf.appendChild(el('div', wi.urgent && c[0] === 'Time left' ? { 'class': 'urgent' } : null, [el('small', { text: c[0] }), el('b', { text: c[1] })])); });
   else inf.hidden = true;
-  var req = !j.details && Array.isArray(j.requirements) ? j.requirements.filter(function (r) { return typeof r === 'string' && r; }) : [];
+  var req = Array.isArray(j.requirements) ? j.requirements.filter(function (r) { return typeof r === 'string' && r; }) : [];
   var mid = Math.ceil(req.length / 2), r1 = q('#req1'), r2 = q('#req2');
   req.slice(0, mid).forEach(function (r) { r1.appendChild(el('li', { text: r })); });
   req.slice(mid).forEach(function (r) { r2.appendChild(el('li', { text: r })); });
@@ -597,11 +505,6 @@ function checkPage() {
   var cw = windowInfo(j), kw = [openings(j), cw.range, cw.left].filter(Boolean).join(' \u00B7 ');
   if (kw) q('#k-win').textContent = kw; else q('#k-win').hidden = true;
   var ul = q('#k-list');
-  if (j.details) {
-    var on = false, found = [];
-    j.details.split('\n').forEach(function (l) { l = l.trim(); if (/:$/.test(l)) on = /requirement|qualification/i.test(l); else if (on && /^[-*\u2022]/.test(l)) found.push(l.replace(/^[-*\u2022]\s*/, '')); });
-    j.requirements = found;
-  }
   (Array.isArray(j.requirements) ? j.requirements : []).slice(0, 5).forEach(function (r) { if (typeof r === 'string' && r) ul.appendChild(el('li', { text: r })); });
   ul.appendChild(el('li', { text: 'I will apply only on the employer\u2019s official website.' }));
   ul.appendChild(el('li', { text: 'I will never pay to apply for a job.' }));
@@ -645,12 +548,11 @@ function start() {
       });
     }
     if (ad && typeof ad === 'object' && ad.slots) S.ads = ad;
-    setCats(S.settings.categories);
-    qa('a[href*="category.html?c="]').forEach(function (a) { var m = /[?&]c=([^&#]+)/.exec(a.getAttribute('href')); if (m && !CATS[decodeURIComponent(m[1])]) a.hidden = true; });
     if (jd && Array.isArray(jd.jobs)) {
       S.jobsOk = true; S.updated = jd.updated || '';
       var seen = {};
       S.jobs = jd.jobs.filter(function (j) { if (!validJob(j) || seen[j.id]) return false; seen[j.id] = 1; return true; });
+      S.jobs.forEach(function (j) { j.code = jobCode(j); });
       S.jobs.forEach(function (j, i) { j._day = effDay(j); j._i = i; j._start = shiftDay(j, 'applyStart'); j._end = shiftDay(j, 'applyEnd'); });
       S.jobs = S.jobs.filter(function (j) { return isNaN(j._end) || j._end >= TODAY; });
       S.jobs.sort(function (a, b) {
