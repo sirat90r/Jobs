@@ -254,7 +254,7 @@ function pagerHtml(box, total, page, size, hrefFor, go) {
   if (pages <= 1) return;
   function link(label, n, cur, off) {
     var a = el('a', { 'class': 'pg' + (off ? ' off' : ''), href: hrefFor(n), 'aria-current': cur ? 'page' : null, 'aria-label': /^\d+$/.test(label) ? 'Page ' + label : label, text: label });
-    if (off) a.addEventListener('click', function (e) { e.preventDefault(); });
+    a.addEventListener('click', function (e) { e.preventDefault(); if (!off) go(n); });
     return a;
   }
   box.appendChild(link('Previous', page - 1, false, page <= 1));
@@ -333,6 +333,7 @@ function initBrowser(fixedCat) {
     var dy = q('#days'); if (dy) dy.value = String(st.days);
     qa('#catbar .cbtn').forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-v') === st.cat ? 'true' : 'false'); });
   }
+  var loading = false;
   function render(push) {
     var list = S.jobs.filter(matches);
     if (st.sort === 'pay') list = list.slice().sort(function (a, b) { return payNum(b) - payNum(a); });
@@ -363,8 +364,12 @@ function initBrowser(fixedCat) {
       });
     }
     pagerHtml(q('#pager'), total, st.p, size, function (n) { return qs(st, n); }, function (n) {
-      st.p = n; render(true);
+      if (loading) return;
+      loading = true;
+      var f = q('#feed'); clear(f); clear(q('#pager'));
+      f.appendChild(el('div', { 'class': 'loading', role: 'status' }, [el('i', {}), el('span', { text: 'Loading jobs' })]));
       var top = q(fixedCat ? '#cat-top' : '#feed-top'); if (top) top.scrollIntoView();
+      setTimeout(function () { loading = false; st.p = n; render(true); }, 700);
     });
     var url = qs(st, st.p); if (url === '?') url = location.pathname;
     try { history[push ? 'pushState' : 'replaceState'](null, '', url + location.hash); } catch (e) {}
